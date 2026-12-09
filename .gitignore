@@ -1,0 +1,12 @@
+# Compiled executables
+experiments/01-environment/device_check
+experiments/01-environment/device_check_shared
+experiments/02-interposer/test_program
+
+# Compiled shared libraries
+*.so
+*.o
+*.a
+
+# Build directories
+build/

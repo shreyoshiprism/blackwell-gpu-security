@@ -1,0 +1,51 @@
+# Experiment 02: Basic LD_PRELOAD Interposition
+
+## Objective
+
+Demonstrate interception of a standard C library function
+using Linux LD_PRELOAD.
+
+## Implementation
+
+Created a shared library named libinterposer.so.
+
+The library provides a replacement implementation of puts().
+
+The replacement function:
+1. Locates the original puts() using dlsym(RTLD_NEXT, "puts").
+2. Prints an interception message.
+3. Forwards the original function call.
+
+## Test Application
+
+A simple C application calls puts() to print a message.
+
+## Test 1: Without LD_PRELOAD
+
+Command:
+./test_program
+
+Expected result:
+Only the application's message is printed.
+
+## Test 2: With LD_PRELOAD
+
+Command:
+LD_PRELOAD=./libinterposer.so ./test_program
+
+Expected result:
+The interposer message appears, followed by the
+application's original message.
+
+## Conclusion
+
+The experiment demonstrates that LD_PRELOAD can be used
+to intercept dynamically linked library functions.
+
+This provides the foundation for studying CUDA API
+interposition.
+
+## Limitations
+
+This experiment intercepts a standard C library function.
+It does not yet intercept CUDA functions or modify GPU memory.

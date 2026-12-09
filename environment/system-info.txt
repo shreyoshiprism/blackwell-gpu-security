@@ -1,0 +1,56 @@
+# Experimental System Environment
+
+Inspection date: 2026-12-09
+
+## Hardware
+
+GPU: NVIDIA RTX PRO 5000 Blackwell
+GPU Architecture: Blackwell
+Compute Capability: 12.0
+Streaming Multiprocessors (SMs): 110
+GPU Memory: 48,935 MiB
+GPU Global Memory (CUDA): 50,752,389,120 bytes
+
+## Operating System
+
+Operating System: Ubuntu 26.04.1 LTS
+Architecture: x86_64
+Linux Kernel: 7.0.0-44-generic
+
+## NVIDIA Driver
+
+NVIDIA Driver Version: 580.196.07
+CUDA Version Reported by Driver: 13.0
+
+## CUDA Development Environment
+
+CUDA Toolkit: 13.1
+NVCC Version: 13.1.115
+CUDA Installation: /usr/local/cuda-13.1
+CUDA Architecture Target: sm_120
+
+## Compiler
+
+GCC: 15.2.0
+G++: 15.2.0
+
+## NVIDIA Development Tools
+
+Nsight Compute: 2025.4.1
+Nsight Systems: 2025.5.2
+Compute Sanitizer: Not yet verified
+cuobjdump: Not yet verified
+nvdisasm: Not yet verified
+
+## Initial CUDA Test
+
+CUDA Device Detection: Successful
+CUDA Kernel Compilation: Successful
+CUDA Kernel Execution: Successful
+Test Kernel Output: 2026
+
+## Status
+
+CUDA development environment is operational.
+Initial GPU detection and kernel execution have been verified.
+Further security experiments are pending.
