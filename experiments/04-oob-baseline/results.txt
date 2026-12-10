@@ -1,0 +1,35 @@
+Experiment 04: CUDA Out-of-Bounds Read Baseline
+
+Objective:
+Demonstrate and detect an out-of-bounds GPU global memory read.
+
+GPU:
+NVIDIA RTX PRO 5000 Blackwell
+
+CUDA Toolkit:
+13.1
+
+Compute Sanitizer:
+2025.4.1.0
+
+Test:
+A CUDA kernel allocated an array of four integers (16 bytes).
+The kernel attempted to read data[4], which is outside
+the valid index range [0, 3].
+
+Normal execution:
+The program printed "OOB test finished."
+No error was visibly reported.
+
+Compute Sanitizer:
+Detected an invalid __global__ read of 4 bytes.
+Reported the access as out of bounds.
+Reported a CUDA launch failure during synchronization.
+
+Conclusion:
+The experiment demonstrates an out-of-bounds GPU memory
+access and confirms that Compute Sanitizer detects it.
+
+Limitations:
+This experiment does not demonstrate arbitrary memory access,
+code modification, or code injection.

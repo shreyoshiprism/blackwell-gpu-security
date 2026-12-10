@@ -10,3 +10,10 @@ experiments/02-interposer/test_program
 
 # Build directories
 build/
+
+# Compiled experiment executables
+experiments/*/oob_test
+experiments/*/granularity
+experiments/*/vmm_test
+experiments/*/vmm_mapping
+

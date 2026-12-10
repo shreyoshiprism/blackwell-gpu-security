@@ -1,0 +1,76 @@
+GPU Memory Investigation — Experiments 05–07
+
+Hardware:
+GPU: NVIDIA RTX PRO 5000 Blackwell
+Architecture: Blackwell
+Compute capability: 12.0
+Driver: 580.196.07
+CUDA Toolkit: 13.1
+
+EXPERIMENT 05: CUDA VMM ALLOCATION GRANULARITY
+
+Objective:
+Query the minimum and recommended CUDA Virtual Memory
+Management allocation granularity.
+
+Method:
+Used the CUDA Driver API function
+cuMemGetAllocationGranularity().
+
+Results:
+Minimum granularity: 2,097,152 bytes (2 MiB)
+Recommended granularity: 2,097,152 bytes (2 MiB)
+
+EXPERIMENT 06: ALLOCATION SIZE CALCULATION
+
+Objective:
+Calculate the allocation size required for a 4 KiB request
+when using the measured VMM granularity.
+
+Results:
+Requested size: 4,096 bytes
+Calculated allocation size: 2,097,152 bytes
+Calculated unused space: 2,093,056 bytes
+
+Limitation:
+This experiment calculated the rounded-up size. It did not
+perform an actual 4 KiB application allocation.
+
+EXPERIMENT 07: CUDA VMM PHYSICAL ALLOCATION AND MAPPING
+
+Objective:
+Test physical GPU memory allocation, virtual address
+reservation, mapping, access configuration and cleanup.
+
+CUDA Driver API functions used:
+cuMemCreate()
+cuMemAddressReserve()
+cuMemMap()
+cuMemSetAccess()
+cuMemUnmap()
+cuMemAddressFree()
+cuMemRelease()
+
+Results:
+Physical allocation: 2,097,152 bytes
+Virtual address reservation: Successful
+Physical memory mapping: Successful
+Read/write access configuration: Successful
+Unmapping and cleanup: Successful
+
+CONCLUSION:
+
+The experiments confirmed that the CUDA Driver API on this
+system reports a 2 MiB minimum and recommended VMM allocation
+granularity. A 2 MiB physical allocation was successfully
+created and mapped into a GPU virtual address range.
+
+LIMITATIONS:
+
+These experiments do not establish that every GPU memory page
+is 2 MiB. They do not demonstrate physical co-location of
+separate allocations, an out-of-bounds access into unused
+allocation space, code/data co-location, or code injection.
+
+The results describe the tested NVIDIA RTX PRO 5000 Blackwell
+system and should not be generalized to all GPUs.
