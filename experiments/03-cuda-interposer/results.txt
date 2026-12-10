@@ -1,0 +1,29 @@
+# Experiment 03: CUDA Runtime API Interposition
+
+## Objective
+Intercept a CUDA Runtime API function using LD_PRELOAD.
+
+## Target Function
+cudaGetDeviceCount()
+
+## Implementation
+Created cuda_interposer.cpp, which:
+1. Defines a replacement cudaGetDeviceCount() function.
+2. Locates NVIDIA's original function using dlsym(RTLD_NEXT, ...).
+3. Logs the intercepted function call.
+4. Forwards the call to NVIDIA's original implementation.
+
+## Test
+LD_PRELOAD=./experiments/03-cuda-interposer/libcuda_interposer.so ./experiments/01-environment/device_check_shared
+
+## Observed Output
+[CUDA INTERPOSER] cudaGetDeviceCount() intercepted!
+CUDA devices detected: 1
+
+## Conclusion
+Successfully intercepted a dynamically linked CUDA Runtime API function.
+The original CUDA function executed successfully and returned the GPU count.
+
+## Limitations
+This experiment demonstrates CUDA API interception only.
+GPU memory tracking and code-page protection have not yet been implemented.
