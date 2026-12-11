@@ -17,3 +17,11 @@ experiments/*/granularity
 experiments/*/vmm_test
 experiments/*/vmm_mapping
 
+
+# GPU memory permission experiment executables
+experiments/05-memory-granularity/permissions_test
+experiments/06-memory-permissions/no_access
+experiments/06-memory-permissions/no_access_read_attempt
+experiments/06-memory-permissions/read_only
+experiments/06-memory-permissions/read_only_write_attempt
+experiments/06-memory-permissions/read_write
